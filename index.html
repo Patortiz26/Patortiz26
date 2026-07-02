@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patricio Ortiz — Data Scientist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0D1117;
+      --bg2:      #161B22;
+      --bg3:      #21262D;
+      --border:   #30363D;
+      --accent:   #4FC3F7;
+      --accent2:  #38BDF8;
+      --text:     #E6EDF3;
+      --muted:    #8B949E;
+      --green:    #3FB950;
+      --mono:     'JetBrains Mono', monospace;
+      --display:  'Space Grotesk', sans-serif;
+      --body:     'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav .logo {
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-family: var(--mono);
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 2rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .hero-terminal {
+      font-family: var(--mono);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--muted);
+      margin-bottom: 2rem;
+      min-height: 2rem;
+    }
+
+    .hero-terminal .prompt { color: var(--green); }
+    .hero-terminal .typed { color: var(--accent); }
+    .hero-terminal .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-family: var(--mono);
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0D1117;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 2.5rem;
+      color: var(--text);
+    }
+
+    /* ── STACK ── */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .stack-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .stack-card:hover { border-color: var(--accent); }
+
+    .stack-card-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+    }
+
+    .stack-card-items {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── EXPERTISE ── */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .expertise-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .expertise-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .expertise-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .expertise-card h3 {
+      font-family: var(--display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .expertise-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 6px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-meta {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .timeline-role {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-company {
+      font-size: 0.875rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      padding: 0;
+    }
+
+    .timeline-bullets li {
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+      margin-bottom: 0.3rem;
+      line-height: 1.6;
+    }
+
+    .timeline-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .edu-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .edu-card .degree {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-card .school {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .edu-card .year {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .hero { padding-top: 5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo">patricio.ortiz ~</span>
+    <ul>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">Lead Data Scientist · Santiago, Chile</p>
+    <h1>Patricio<br>Ortiz</h1>
+    <div class="hero-terminal">
+      <span class="prompt">$ </span><span class="typed" id="typed"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      Industrial Civil Engineer with an M.Sc. in Data Science. I build end-to-end ML systems — predictive models, GenAI-powered apps, and automated analytics pipelines — deployed in mining, energy, and retail.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/patortiz/" target="_blank" rel="noopener">
+        LinkedIn ↗
+      </a>
+      <a class="btn btn-outline" href="mailto:patricio.ortiz.v@ug.uchile.cl">
+        patricio.ortiz.v@ug.uchile.cl
+      </a>
+    </div>
+  </div>
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <p class="section-label">What I do</p>
+    <h2>Expertise</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card">
+        <div class="expertise-icon">🤖</div>
+        <h3>Machine Learning & Predictive Models</h3>
+        <p>Gradient boosting, deep learning, and time-series forecasting applied to sales, equipment maintenance, and irrigation optimization.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">✨</div>
+        <h3>Generative AI Applications</h3>
+        <p>Functional MVPs and production tools built with LangChain and the OpenAI API — integrated into real operational workflows.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">📊</div>
+        <h3>Analytics & Automated Dashboards</h3>
+        <p>End-to-end pipelines from raw sensor data to live dashboards with embedded predictive outputs using Streamlit, PowerBI, and QuickSight.</p>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">🏭</div>
+        <h3>Industrial & IoT Data</h3>
+        <p>Processing time-series sensor data from mining and energy infrastructure — ENEL Chile distribution network, Coddi mining analytics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <p class="section-label">Tools & technologies</p>
+    <h2>Tech Stack</h2>
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-card-label">Languages</div>
+        <div class="stack-card-items">Python · SQL · R</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card-label">ML / AI</div>
+        <div class="stack-card-items">Scikit-Learn · XGBoost · LightGBM<br>TensorFlow · OpenAI · LangChain</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card-label">Data</div>
+        <div class="stack-card-items">Pandas · NumPy · Matplotlib<br>Seaborn · Plotly</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card-label">Apps & Web</div>
+        <div class="stack-card-items">Streamlit · Django<br>Selenium · BeautifulSoup</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card-label">Cloud</div>
+        <div class="stack-card-items">Azure · AWS</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card-label">BI</div>
+        <div class="stack-card-items">PowerBI · QuickSight</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Career</p>
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-meta">2023 – 2026</div>
+        <div class="timeline-role">Lead Data Scientist</div>
+        <div class="timeline-company">Coddi — Mining Analytics</div>
+        <ul class="timeline-bullets">
+          <li>Designed advanced analytics projects in mining contexts.</li>
+          <li>Led implementation of Generative AI tooling in production environments.</li>
+          <li>Built predictive maintenance models and automated dashboard pipelines.</li>
+          <li>Developed functional MVPs with Generative AI tools.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">2024 – 2026</div>
+        <div class="timeline-role">Professor — IoT & ML in Mining</div>
+        <div class="timeline-company">Pontificia Universidad Católica</div>
+        <ul class="timeline-bullets">
+          <li>Teaching IoT and machine learning applications in mining diplomado.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">2022</div>
+        <div class="timeline-role">Data Science Thesis</div>
+        <div class="timeline-company">Falabella Corporativo</div>
+        <ul class="timeline-bullets">
+          <li>Built robust sales forecasting models.</li>
+          <li>Automated sales dashboards for operational reporting.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">2021 – 2022</div>
+        <div class="timeline-role">Data Analytics Specialist</div>
+        <div class="timeline-company">ENEL Chile</div>
+        <ul class="timeline-bullets">
+          <li>Extracted and processed data from distribution network sensors.</li>
+          <li>Designed advanced analytics projects for energy infrastructure.</li>
+          <li>Defined and managed data quality KPIs.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">2020 – 2022</div>
+        <div class="timeline-role">Teaching Assistant</div>
+        <div class="timeline-company">Universidad de Chile — Faculty of Engineering</div>
+        <ul class="timeline-bullets">
+          <li>Courses: Data Mining, Data Science, Quantitative Marketing, Deep Learning, Business Intelligence Diplomado, and more.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">2021</div>
+        <div class="timeline-role">ML Trainee</div>
+        <div class="timeline-company">Instacrops</div>
+        <ul class="timeline-bullets">
+          <li>Researched state-of-the-art ML applied to IoT in precision agriculture.</li>
+          <li>Developed models to optimize irrigation strategies from sensor data.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Academic background</p>
+    <h2>Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="degree">M.Sc. Data Science</div>
+        <div class="school">Universidad de Chile</div>
+        <div class="year">2021 – 2022</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">B.Eng. Industrial Civil Engineering</div>
+        <div class="school">Universidad de Chile</div>
+        <div class="year">2016 – 2022</div>
+      </div>
+      <div class="edu-card">
+        <div class="degree">Management Engineering (Exchange)</div>
+        <div class="school">Politecnico di Milano</div>
+        <div class="year">2019</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2>Contact</h2>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/patortiz/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-outline" href="mailto:patricio.ortiz.v@ug.uchile.cl">patricio.ortiz.v@ug.uchile.cl</a>
+      <a class="btn btn-outline" href="tel:+56961566109">+56 9 6156 6109</a>
+    </div>
+  </section>
+
+  <footer>
+    Patricio Ortiz · Santiago, Chile · Built with HTML/CSS/JS
+  </footer>
+
+  <!-- TYPEWRITER -->
+  <script>
+    const phrases = [
+      'build_predictive_model()',
+      'deploy_genai_app()',
+      'automate_dashboard()',
+      'optimize_with_ml()',
+      'analyze_sensor_data()',
+    ];
+
+    let phraseIdx = 0, charIdx = 0, deleting = false;
+    const el = document.getElementById('typed');
+
+    function type() {
+      const current = phrases[phraseIdx];
+      if (!deleting) {
+        el.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(type, 1800);
+          return;
+        }
+      } else {
+        el.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+        }
+      }
+      setTimeout(type, deleting ? 45 : 80);
+    }
+
+    type();
+  </script>
+
+</body>
+</html>
